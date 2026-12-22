@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier Zardozi | Couture & Bridal Hand-Embroidery Production Unit</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Cormorant Garamond & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0B0C',
+                        charcoal: '#141416',
+                        slateCard: '#1A1A1D',
+                        ivory: '#F5F2EB',
+                        mutedSand: '#B5B0A6',
+                        gold: '#C8A96A',
+                        goldLight: '#DFC58E',
+                        goldDark: '#9A7B3E'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
+                        display: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle luxury textures and transitions */
+        body {
+            background-color: #0B0B0C;
+            color: #F5F2EB;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #DFC58E 0%, #C8A96A 50%, #9A7B3E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-border-subtle {
+            border: 1px solid rgba(200, 169, 106, 0.22);
+        }
+
+        .gold-border-hover:hover {
+            border-color: rgba(200, 169, 106, 0.65);
+        }
+
+        .atelier-pattern {
+            background-image: radial-gradient(rgba(200, 169, 106, 0.08) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .placeholder-swatch {
+            background: linear-gradient(145deg, #1E1D1A 0%, #121213 55%, #1A1712 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .placeholder-swatch::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(200, 169, 106, 0.03),
+                rgba(200, 169, 106, 0.03) 2px,
+                transparent 2px,
+                transparent 10px
+            );
+            pointer-events: none;
+        }
+
+        /* Fade in animation for scroll elements */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-obsidian">
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-gold/15">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Name (Editable placeholder) -->
+            <a href="#hero" class="flex items-center space-x-3 group">
+                <div class="w-9 h-9 rounded-full border border-gold/50 flex items-center justify-center group-hover:border-gold transition-colors">
+                    <span class="font-serif text-gold text-sm tracking-widest">AZ</span>
+                </div>
+                <div>
+                    <span class="block font-serif text-lg sm:text-xl tracking-[0.14em] text-ivory uppercase leading-none">Atelier Zardozi</span>
+                    <span class="block text-[10px] tracking-[0.25em] text-gold/80 uppercase mt-1">B2B Couture Production</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center space-x-8 text-xs tracking-[0.18em] uppercase text-mutedSand">
+                <a href="#showcase" class="hover:text-gold transition-colors">Showcase</a>
+                <a href="#process" class="hover:text-gold transition-colors">Process</a>
+                <a href="#terms" class="hover:text-gold transition-colors">Terms</a>
+                <a href="#inquire" class="px-5 py-2.5 rounded-full border border-gold/60 text-gold hover:bg-gold hover:text-obsidian transition-all duration-300">
+                    Inquire
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden text-ivory p-2 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-gold/15 px-6 py-5 space-y-4 text-xs tracking-[0.18em] uppercase text-mutedSand">
+            <a href="#showcase" class="block hover:text-gold transition-colors mobile-link">Showcase</a>
+            <a href="#process" class="block hover:text-gold transition-colors mobile-link">Live Process</a>
+            <a href="#terms" class="block hover:text-gold transition-colors mobile-link">B2B Terms</a>
+            <a href="#inquire" class="block text-gold font-medium pt-2 mobile-link">Request Paid Sample →</a>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-28 pb-20 px-5 sm:px-8 atelier-pattern overflow-hidden">
+        <!-- Subtle ambient glow -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[520px] h-[520px] bg-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border border-gold/30 bg-charcoal/80 mb-8">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                <span class="text-[11px] uppercase tracking-[0.22em] text-goldLight">1,000+ Master Artisan Network &bull; India</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal leading-[1.15] tracking-tight text-ivory mb-7">
+                Couture &amp; Bridal <br class="hidden sm:block">
+                <span class="gold-gradient-text italic">Hand-Embroidery</span> Production Unit
+            </h1>
+
+            <p class="text-sm sm:text-base md:text-lg text-mutedSand max-w-2xl mx-auto font-light leading-relaxed mb-10">
+                Dedicated B2B execution in <span class="text-ivory font-normal">Aari, Zardozi, Maggam, and Nakshi</span> needlework for international fashion houses, bridal ateliers, and luxury labels. Uncompromising craftsmanship with transparent, stage-by-stage live video verification.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5">
+                <a href="#inquire" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gold text-obsidian text-xs font-semibold uppercase tracking-[0.2em] hover:bg-goldLight transition-all duration-300 shadow-lg shadow-gold/10">
+                    Request Paid Sample
+                </a>
+                <a href="#process" class="w-full sm:w-auto px-8 py-4 rounded-full border border-gold/40 text-ivory text-xs uppercase tracking-[0.2em] hover:border-gold hover:text-gold transition-all duration-300">
+                    View Live Video Process
+                </a>
+            </div>
+
+            <!-- Key Capacity Indicators -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 mt-20 pt-12 border-t border-gold/15 text-center">
+                <div>
+                    <p class="font-serif text-2xl sm:text-3xl text-gold">1,000+</p>
+                    <p class="text-[11px] uppercase tracking-[0.18em] text-mutedSand mt-1">Artisan Capacity</p>
+                </div>
+                <div>
+                    <p class="font-serif text-2xl sm:text-3xl text-gold">4-Stage</p>
+                    <p class="text-[11px] uppercase tracking-[0.18em] text-mutedSand mt-1">Live Video Proof</p>
+                </div>
+                <div>
+                    <p class="font-serif text-2xl sm:text-3xl text-gold">100%</p>
+                    <p class="text-[11px] uppercase tracking-[0.18em] text-mutedSand mt-1">Sample Fidelity</p>
+                </div>
+                <div>
+                    <p class="font-serif text-2xl sm:text-3xl text-gold">Global</p>
+                    <p class="text-[11px] uppercase tracking-[0.18em] text-mutedSand mt-1">Express B2B Dispatch</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Craftsmanship / Macro Showcase -->
+    <section id="showcase" class="py-24 sm:py-32 px-5 sm:px-8 bg-charcoal border-t border-gold/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-2xl mb-16 fade-in-up">
+                <p class="text-xs uppercase tracking-[0.25em] text-gold mb-3">Macro Portfolio</p>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-ivory font-normal leading-tight mb-4">
+                    Curated Craftsmanship
+                </h2>
+                <p class="text-mutedSand font-light text-sm sm:text-base leading-relaxed">
+                    Designed for high-resolution scrutiny. Below are our core production categories. Replace these curated frames with your studio macro photographs and close-up reels.
+                </p>
+            </div>
+
+            <!-- Grid of 6 Showcase Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                
+                <!-- Card 1 -->
+                <div class="group rounded-2xl overflow-hidden bg-slateCard gold-border-subtle gold-border-hover transition-all duration-500 fade-in-up">
+                    <div class="aspect-[4/3] placeholder-swatch flex flex-col items-center justify-center p-6 text-center relative">
+                        <svg class="w-10 h-10 text-gold/40 mb-3 group-hover:text-gold/80 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 3l2.4 7.4h7.6l-6 4.6 2.3 7.4-6.3-4.6-6.3 4.6 2.3-7.4-6-4.6h7.6z"></path>
+                        </svg>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-gold/60">Macro Photo Placeholder</span>
+                        <span class="text-[11px] text-mutedSand/60 mt-1">Heavy Bullion &amp; Dabka</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-gold mb-2">01 &bull; Bridal Couture</p>
+                        <h3 class="font-serif text-xl text-ivory mb-2">Heavy Bridal Zardozi</h3>
+                        <p class="text-xs text-mutedSand font-light leading-relaxed">
+                            High-density metallic bullion, dabka, and nakshi work engineered for bridal bodices, lehengas, and cathedral gowns.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group rounded-2xl overflow-hidden bg-slateCard gold-border-subtle gold-border-hover transition-all duration-500 fade-in-up">
+                    <div class="aspect-[4/3] placeholder-swatch flex flex-col items-center justify-center p-6 text-center">
+                        <svg class="w-10 h-10 text-gold/40 mb-3 group-hover:text-gold/80 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="7" stroke-width="1"></circle>
+                            <circle cx="12" cy="12" r="3" stroke-width="1"></circle>
+                        </svg>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-gold/60">Macro Photo Placeholder</span>
+                        <span class="text-[11px] text-mutedSand/60 mt-1">Freshwater Pearls &amp; Cutdana</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-gold mb-2">02 &bull; Fine Edging</p>
+                        <h3 class="font-serif text-xl text-ivory mb-2">Pearl &amp; Cutwork Borders</h3>
+                        <p class="text-xs text-mutedSand font-light leading-relaxed">
+                            Precision scalloped cutwork edged with hand-sewn glass beads, freshwater pearls, and micro-sequins for sheer elegance.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group rounded-2xl overflow-hidden bg-slateCard gold-border-subtle gold-border-hover transition-all duration-500 fade-in-up">
+                    <div class="aspect-[4/3] placeholder-swatch flex flex-col items-center justify-center p-6 text-center">
+                        <svg class="w-10 h-10 text-gold/40 mb-3 group-hover:text-gold/80 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 19c4-8 12-8 16 0M12 5v14"></path>
+                        </svg>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-gold/60">Macro Photo Placeholder</span>
+                        <span class="text-[11px] text-mutedSand/60 mt-1">Tulle &amp; Organza Trails</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-gold mb-2">03 &bull; Statement Pieces</p>
+                        <h3 class="font-serif text-xl text-ivory mb-2">Couture Capes &amp; Veils</h3>
+                        <p class="text-xs text-mutedSand font-light leading-relaxed">
+                            Weight-balanced embroidery on delicate silk tulle and organza designed to drape flawlessly on runways and bridal aisles.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="group rounded-2xl overflow-hidden bg-slateCard gold-border-subtle gold-border-hover transition-all duration-500 fade-in-up">
+                    <div class="aspect-[4/3] placeholder-swatch flex flex-col items-center justify-center p-6 text-center">
+                        <svg class="w-10 h-10 text-gold/40 mb-3 group-hover:text-gold/80 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <rect x="5" y="5" width="14" height="14" rx="2" stroke-width="1"></rect>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 9h6v6H9z"></path>
+                        </svg>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-gold/60">Macro Photo Placeholder</span>
+                        <span class="text-[11px] text-mutedSand/60 mt-1">Chain Stitch &amp; Resham</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-gold mb-2">04 &bull; Artisan Yardage</p>
+                        <h3 class="font-serif text-xl text-ivory mb-2">Aari &amp; Maggam Panels</h3>
+                        <p class="text-xs text-mutedSand font-light leading-relaxed">
+                            Fluid silk-thread Aari motifs and intricate Maggam beadwork delivered as tailored garment panels or seamless yardage.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="group rounded-2xl overflow-hidden bg-slateCard gold-border-subtle gold-border-hover transition-all duration-500 fade-in-up">
+                    <div class="aspect-[4/3] placeholder-swatch flex flex-col items-center justify-center p-6 text-center">
+                        <svg class="w-10 h-10 text-gold/40 mb-3 group-hover:text-gold/80 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M6 9h12l-1 10H7L6 9zm3 0V7a3 3 0 116 0v2"></path>
+                        </svg>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-gold/60">Macro Photo Placeholder</span>
+                        <span class="text-[11px] text-mutedSand/60 mt-1">Clutches, Belts &amp; Headpieces</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-gold mb-2">05 &bull; Small Leather &amp; Goods</p>
+                        <h3 class="font-serif text-xl text-ivory mb-2">Luxury Accessories</h3>
+                        <p class="text-xs text-mutedSand font-light leading-relaxed">
+                            High-margin embroidered panels crafted specifically for couture evening clutches, corsets, belts, and bridal headpieces.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="group rounded-2xl overflow-hidden bg-slateCard gold-border-subtle gold-border-hover transition-all duration-500 fade-in-up">
+                    <div class="aspect-[4/3] placeholder-swatch flex flex-col items-center justify-center p-6 text-center">
+                        <svg class="w-10 h-10 text-gold/40 mb-3 group-hover:text-gold/80 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"></path>
+                        </svg>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-gold/60">Macro Photo Placeholder</span>
+                        <span class="text-[11px] text-mutedSand/60 mt-1">Heritage Stitch Matching</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-[10px] uppercase tracking-[0.2em] text-gold mb-2">06 &bull; Heritage Craft</p>
+                        <h3 class="font-serif text-xl text-ivory mb-2">Archival &amp; Restoration</h3>
+                        <p class="text-xs text-mutedSand font-light leading-relaxed">
+                            Meticulous replication and restoration of vintage metallic needlework, museum-grade pieces, and archival couture swatches.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. "Zero Compromise" 4-Step Live Video Process -->
+    <section id="process" class="py-24 sm:py-32 px-5 sm:px-8 bg-obsidian border-t border-gold/10 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-in-up">
+                <p class="text-xs uppercase tracking-[0.25em] text-gold mb-3">Transparent Execution</p>
+                <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-ivory font-normal mb-5">
+                    The &ldquo;Zero Compromise&rdquo; Live Video Process
+                </h2>
+                <p class="text-goldLight font-display italic text-lg sm:text-xl md:text-2xl leading-relaxed border-y border-gold/25 py-5">
+                    &ldquo;What is approved in the sample and live video call is exactly what gets delivered&mdash;no compromise in bulk production.&rdquo;
+                </p>
+            </div>
+
+            <!-- 4-Step Timeline -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 relative">
+                <!-- Connector line (desktop) -->
+                <div class="hidden lg:block absolute top-10 left-[12%] right-[12%] h-[1px] bg-gradient-to-r from-gold/10 via-gold/40 to-gold/10 pointer-events-none"></div>
+
+                <!-- Step 1 -->
+                <div class="relative bg-charcoal rounded-2xl p-7 gold-border-subtle fade-in-up">
+                    <div class="w-12 h-12 rounded-full bg-obsidian border border-gold/60 flex items-center justify-center font-serif text-gold text-lg mb-6 relative z-10">
+                        01
+                    </div>
+                    <h3 class="font-serif text-xl text-ivory mb-3">Base &amp; Frame Setup</h3>
+                    <p class="text-xs sm:text-sm text-mutedSand font-light leading-relaxed">
+                        Live walkthrough of your base fabric stretched on the adda frame, artwork tracing verification, and approved material lot (threads, beads, dabka).
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative bg-charcoal rounded-2xl p-7 gold-border-subtle fade-in-up">
+                    <div class="w-12 h-12 rounded-full bg-obsidian border border-gold/60 flex items-center justify-center font-serif text-gold text-lg mb-6 relative z-10">
+                        02
+                    </div>
+                    <h3 class="font-serif text-xl text-ivory mb-3">Core Embroidery</h3>
+                    <p class="text-xs sm:text-sm text-mutedSand font-light leading-relaxed">
+                        Mid-production live check focusing on Aari/Zardozi stitch density, tension, motif symmetry, and exact adherence to your approved swatch.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative bg-charcoal rounded-2xl p-7 gold-border-subtle fade-in-up">
+                    <div class="w-12 h-12 rounded-full bg-obsidian border border-gold/60 flex items-center justify-center font-serif text-gold text-lg mb-6 relative z-10">
+                        03
+                    </div>
+                    <h3 class="font-serif text-xl text-ivory mb-3">Detailing &amp; Highlights</h3>
+                    <p class="text-xs sm:text-sm text-mutedSand font-light leading-relaxed">
+                        Close-up live video review of finishing touches—freshwater pearls, cutdana, micro-beads, and intricate scalloped borders.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative bg-charcoal rounded-2xl p-7 gold-border-subtle fade-in-up">
+                    <div class="w-12 h-12 rounded-full bg-obsidian border border-gold/60 flex items-center justify-center font-serif text-gold text-lg mb-6 relative z-10">
+                        04
+                    </div>
+                    <h3 class="font-serif text-xl text-ivory mb-3">Final QC &amp; Dispatch Match</h3>
+                    <p class="text-xs sm:text-sm text-mutedSand font-light leading-relaxed">
+                        Side-by-side live comparison of the finished pieces next to the approved master sample prior to protective luxury packing and courier handover.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Transparent B2B Terms -->
+    <section id="terms" class="py-24 sm:py-32 px-5 sm:px-8 bg-charcoal border-t border-gold/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 fade-in-up">
+                <div class="max-w-xl">
+                    <p class="text-xs uppercase tracking-[0.25em] text-gold mb-3">Working Standards</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl text-ivory font-normal">
+                        Transparent B2B Terms
+                    </h2>
+                </div>
+                <p class="text-xs uppercase tracking-[0.18em] text-mutedSand border-l border-gold/40 pl-4 max-w-xs">
+                    Bespoke quotations issued strictly upon artwork review. No public retail pricing.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Term 1 -->
+                <div class="p-8 rounded-2xl bg-slateCard gold-border-subtle flex items-start space-x-5 fade-in-up">
+                    <div class="w-10 h-10 rounded-full border border-gold/40 flex items-center justify-center shrink-0 text-gold font-serif">I</div>
+                    <div>
+                        <h3 class="font-serif text-xl text-ivory mb-2">Paid Samples</h3>
+                        <p class="text-sm text-mutedSand font-light leading-relaxed">
+                            All custom swatches and garment samples are produced on a paid basis to cover master-artisan labor and premium materials. Sample charges are adjusted against your confirmed bulk production order.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Term 2 -->
+                <div class="p-8 rounded-2xl bg-slateCard gold-border-subtle flex items-start space-x-5 fade-in-up">
+                    <div class="w-10 h-10 rounded-full border border-gold/40 flex items-center justify-center shrink-0 text-gold font-serif">II</div>
+                    <div>
+                        <h3 class="font-serif text-xl text-ivory mb-2">Live Video Verification</h3>
+                        <p class="text-sm text-mutedSand font-light leading-relaxed">
+                            Every confirmed order includes scheduled live video walkthroughs across all four key checkpoints—giving your design team complete visibility and zero surprises before dispatch.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Term 3 -->
+                <div class="p-8 rounded-2xl bg-slateCard gold-border-subtle flex items-start space-x-5 fade-in-up">
+                    <div class="w-10 h-10 rounded-full border border-gold/40 flex items-center justify-center shrink-0 text-gold font-serif">III</div>
+                    <div>
+                        <h3 class="font-serif text-xl text-ivory mb-2">Advance Payment Policy</h3>
+                        <p class="text-sm text-mutedSand font-light leading-relaxed">
+                            We operate strictly on upfront advance payment terms with no credit lines. This safeguards artisan wages, locks in dedicated material lots, and ensures uninterrupted production timelines.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Term 4 -->
+                <div class="p-8 rounded-2xl bg-slateCard gold-border-subtle flex items-start space-x-5 fade-in-up">
+                    <div class="w-10 h-10 rounded-full border border-gold/40 flex items-center justify-center shrink-0 text-gold font-serif">IV</div>
+                    <div>
+                        <h3 class="font-serif text-xl text-ivory mb-2">International Shipping</h3>
+                        <p class="text-sm text-mutedSand font-light leading-relaxed">
+                            For sample dispatches, actual express international courier charges (DHL/FedEx) are shared 50–50. All destination import duties, customs clearance fees, and local VAT remain strictly the buyer&rsquo;s responsibility.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Direct Inquiry / Contact Section -->
+    <section id="inquire" class="py-24 sm:py-32 px-5 sm:px-8 bg-obsidian border-t border-gold/10">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Info Column -->
+                <div class="lg:col-span-5 fade-in-up">
+                    <p class="text-xs uppercase tracking-[0.25em] text-gold mb-3">Private Consultation</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-ivory font-normal leading-tight mb-5">
+                        Initiate a Sample or Production Inquiry
+                    </h2>
+                    <p class="text-sm text-mutedSand font-light leading-relaxed mb-8">
+                        Share your brand details and project scope. Our production desk responds to qualified B2B inquiries within 24 hours with a tailored quotation and sample timeline.
+                    </p>
+
+                    <div class="space-y-4">
+                        <!-- Direct Email Placeholder -->
+                        <a href="mailto:inquiries@atelierzardozi.com" class="flex items-center space-x-4 p-4 rounded-xl bg-charcoal gold-border-subtle hover:border-gold transition-colors">
+                            <div class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center text-gold">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-[10px] uppercase tracking-[0.2em] text-gold">Direct Email</p>
+                                <p class="text-sm text-ivory">inquiries@atelierzardozi.com</p>
+                            </div>
+                        </a>
+
+                        <!-- Direct WhatsApp Placeholder -->
+                        <a href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-4 p-4 rounded-xl bg-charcoal gold-border-subtle hover:border-gold transition-colors">
+                            <div class="w-10 h-10 rounded-full bg-gold/10 flex items-center justify-center text-gold">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-[10px] uppercase tracking-[0.2em] text-gold">WhatsApp Atelier Desk</p>
+                                <p class="text-sm text-ivory">+91 00000 00000</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Form Column -->
+                <div class="lg:col-span-7 fade-in-up">
+                    <div class="bg-charcoal rounded-2xl p-7 sm:p-10 gold-border-subtle">
+                        <form id="inquiry-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="brandName" class="block text-[11px] uppercase tracking-[0.18em] text-mutedSand mb-2">Brand / House Name *</label>
+                                    <input type="text" id="brandName" required placeholder="Maison / Atelier Name"
+                                        class="w-full px-4 py-3 rounded-lg bg-obsidian border border-gold/25 text-ivory text-sm placeholder-mutedSand/40 focus:outline-none focus:border-gold transition-colors">
+                                </div>
+                                <div>
+                                    <label for="country" class="block text-[11px] uppercase tracking-[0.18em] text-mutedSand mb-2">Country *</label>
+                                    <input type="text" id="country" required placeholder="e.g., UAE, UK, USA, France"
+                                        class="w-full px-4 py-3 rounded-lg bg-obsidian border border-gold/25 text-ivory text-sm placeholder-mutedSand/40 focus:outline-none focus:border-gold transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="inquiryType" class="block text-[11px] uppercase tracking-[0.18em] text-mutedSand mb-2">Inquiry Type *</label>
+                                <select id="inquiryType" required
+                                    class="w-full px-4 py-3 rounded-lg bg-obsidian border border-gold/25 text-ivory text-sm focus:outline-none focus:border-gold transition-colors">
+                                    <option value="Bridal Couture">Bridal Couture</option>
+                                    <option value="Couture / Eveningwear">Couture / Eveningwear</option>
+                                    <option value="Capes & Veils">Couture Capes &amp; Veils</option>
+                                    <option value="Luxury Accessories">Luxury Accessories (Clutches / Belts)</option>
+                                    <option value="Archival & Restoration">Archival / Restoration Detailing</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-[11px] uppercase tracking-[0.18em] text-mutedSand mb-2">Project Scope &amp; Timeline *</label>
+                                <textarea id="message" rows="4" required placeholder="Briefly describe your artwork, target fabric, estimated piece count, and desired dispatch window..."
+                                    class="w-full px-4 py-3 rounded-lg bg-obsidian border border-gold/25 text-ivory text-sm placeholder-mutedSand/40 focus:outline-none focus:border-gold transition-colors resize-none"></textarea>
+                            </div>
+
+                            <button type="submit"
+                                class="w-full py-4 rounded-full bg-gold text-obsidian text-xs font-semibold uppercase tracking-[0.2em] hover:bg-goldLight transition-all duration-300">
+                                Submit Inquiry
+                            </button>
+                        </form>
+
+                        <!-- Confirmation Message Box (Replaces alert) -->
+                        <div id="form-confirmation" class="hidden text-center py-8">
+                            <div class="w-14 h-14 rounded-full border border-gold bg-gold/10 flex items-center justify-center mx-auto mb-5 text-gold">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                            </div>
+                            <h3 class="font-serif text-2xl text-ivory mb-2">Inquiry Received</h3>
+                            <p class="text-sm text-mutedSand font-light max-w-md mx-auto mb-6">
+                                Thank you for reaching out to Atelier Zardozi. Our production desk will review your project scope and respond within 24 hours with next steps for a paid sample or live consultation.
+                            </p>
+                            <button type="button" id="reset-form-btn" class="text-xs uppercase tracking-[0.2em] text-gold hover:text-goldLight underline underline-offset-4">
+                                Send Another Inquiry
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal border-t border-gold/15 py-10 px-5 sm:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-serif text-ivory tracking-[0.14em] uppercase text-sm">Atelier Zardozi</p>
+                <p class="text-[11px] text-mutedSand tracking-[0.12em] mt-1">India &mdash; Serving Global Couture Houses</p>
+            </div>
+            <p class="text-[11px] text-mutedSand/70 tracking-[0.1em]">
+                &copy; 2026 Atelier Zardozi. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive Script -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Smooth scroll reveal animation
+        const observerOptions = {
+            threshold: 0.12
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Inquiry form handling (Client-side confirmation state)
+        const inquiryForm = document.getElementById('inquiry-form');
+        const formConfirmation = document.getElementById('form-confirmation');
+        const resetFormBtn = document.getElementById('reset-form-btn');
+
+        inquiryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            inquiryForm.classList.add('hidden');
+            formConfirmation.classList.remove('hidden');
+        });
+
+        resetFormBtn.addEventListener('click', () => {
+            inquiryForm.reset();
+            formConfirmation.classList.add('hidden');
+            inquiryForm.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
